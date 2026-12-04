@@ -6,10 +6,8 @@ define:
 descriptor:
   # The client port is tcp/2181
 
-  image: pcr.teskalabs.com/library/zookeeper
+  image: pcr.teskalabs.com/ghcr.io/rtvkiz/minimal-zookeeper
 
-  entrypoint: ["/bin/bash", "-e", "/confro/zkstart.sh"]
-  command: ["zkServer.sh", "start-foreground"]
   mem_limit: 4g
   memswap_limit: 4g
   mem_swappiness: 0
@@ -23,8 +21,10 @@ descriptor:
 
   environment:
     ZOO_MY_ID: null  # This will be injected by cluster service
+    ZOO_CONFIG: /conf/zoo.cfg
     JVMFLAGS: "-Xms2g -Xmx2g -Dzookeeper.multiAddress.enabled=true -Dlogback.configurationFile=/confro/logback.xml"
 
+  user: 0:0
   healthcheck:
     test:
     - "CMD-SHELL"
