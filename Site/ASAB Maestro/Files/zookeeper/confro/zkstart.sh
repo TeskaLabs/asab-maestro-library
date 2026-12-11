@@ -2,9 +2,6 @@
 
 set -e
 
-ZOO_CONFIG=${ZOO_CONFIG:-/conf/zoo.cfg}
-ZOO_CONF_DIR=${ZOO_CONF_DIR:-/conf}
-ZOO_DATA_DIR=${ZOO_DATA_DIR:-/data}
 CLASSPATH="/opt/zookeeper/lib/*:/opt/zookeeper/conf"
 
 # Copy the configuration from the read-only site directory to the /conf
