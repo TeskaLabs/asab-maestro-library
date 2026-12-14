@@ -18,7 +18,7 @@
 		"library": {
 			"type": "object",
 			"title": "Library",
-			"description": "Add custom library providers. See https://docs.teskalabs.com/asab/reference/library/#providers",
+			"description": "Add custom library providers. See https://docs.teskalabs.com/asab/reference/services/library/#providers",
 			"default": {},
 			"examples": [
 				{
@@ -31,7 +31,7 @@
 				"providers": {
 					"type": "array",
 					"title": "Providers",
-					"description": "Add custom library providers. See https://docs.teskalabs.com/asab/reference/library/#providers",
+					"description": "Add custom library providers. See https://docs.teskalabs.com/asab/reference/services/library/#providers",
 					"default": [],
 					"examples": [
 						"Some library provider"
