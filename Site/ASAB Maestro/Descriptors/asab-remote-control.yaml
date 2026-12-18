@@ -29,15 +29,29 @@ asab:
       cache_dir: /library/cache
 
 asab-config:
-  Library:
-    __schema__:
-      file: asab-config/Library/__schema__.json
   SMTP:
     __schema__:
       file: asab-config/SMTP/__schema__.json
     config.json:
       file: {}
       if_not_exists: true
+
+sherpas:
+  # Applies the data migrations to the ZooKeeper state, then schedules the cluster up when a
+  # migration requires it. The framework and the migrations are in script/, see script/README.md.
+  migrations:
+    entrypoint: ["python3", "/script/migration_sherpa.py"]
+    command: ["echo", "DONE"]  # Overrides the image CMD, so the container exits when the migrations are done
+    volumes:
+    - "{{SITE}}/{{INSTANCE_ID}}/script:/script:ro"
+    depends_on: ["{{INSTANCE_ID}}"]
+    environment:
+      ZOOKEEPER_SERVERS: '{{ ZOOKEEPER_SERVERS | join(",") }}'
+      REMOTE_CONTROL_URL: "http://{{INTERNAL_NETWORK_IP}}:8891"
+      SHERPA_UP_DELAY_SECONDS: "60"
+
+files:
+  - script/
 
 nginx:
   api: 8891

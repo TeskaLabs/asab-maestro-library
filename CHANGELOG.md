@@ -8,6 +8,10 @@ Changes on `main` that are not on `release/v26.37` yet.
 
 - ASAB services bind HTTP APIs on `{{INTERNAL_NETWORK_IP}}` only (Governator, Remote Control, Library, Iris, Config, Discovery, Lighthouse, Pyppeteer, BS Query; SeaCat Auth `web` and `web:public`). ([#315](https://github.com/TeskaLabs/asab-maestro-library/pull/315))
 
+### Features
+
+- Migration sherpa for ASAB Remote Control: a one-shot container that applies data migrations to the ZooKeeper state, one transaction per migration, and schedules the cluster `up` when a migration requires it. The framework and the migrations live in `Site/ASAB Maestro/Files/asab-remote-control/script/`. The first migration moves the library configuration from the ASAB Config item `Library/config.json` to the Site model part `/Site/model-library.yaml`.
+
 ### Refactor
 
 - Update `asab-discovery` descriptor with secret for signed download
