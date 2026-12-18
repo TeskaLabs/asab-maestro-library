@@ -74,11 +74,12 @@ def connect_zookeeper(servers):
 	delay_seconds = 2
 	for attempt in range(1, 7):
 		client = kazoo.client.KazooClient(hosts=servers, timeout=10)
+		connect_errors = (kazoo.exceptions.KazooException, OSError, client.handler.timeout_exception)
 		try:
 			client.start(timeout=10)
 			L.info("Connected to ZooKeeper %s", servers)
 			return client
-		except (kazoo.exceptions.KazooException, OSError) as e:
+		except connect_errors as e:
 			L.warning("ZooKeeper %s is not reachable (attempt %s/6): %s", servers, attempt, e)
 			try:
 				client.stop()
@@ -194,7 +195,7 @@ def main():
 		reason = "ASAB Maestro migration applied: {}".format(", ".join(up_required))
 		return schedule_up(reason, remote_control_url, up_delay_seconds)
 
-	except kazoo.exceptions.KazooException as e:
+	except (kazoo.exceptions.KazooException, zk.handler.timeout_exception) as e:
 		L.error("The ZooKeeper connection failed while the sherpa was running: %s", e)
 		return EXIT_ZOOKEEPER_UNAVAILABLE
 	except Exception:
